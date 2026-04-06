@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+
+  <h2>Mood Playlist Picker</h2>
+  <form onsubmit="recommend(); return false;">
+    <label>How are you feeling?</label>
+    <select id="moodSelect">
+      <option value="happy">Happy</option>
+      <option value="sad">Sad</option>
+      <option value="hype">Hype</option>
+      <option value="chill">Chill</option>
+    </select>
+    <button type="submit">Get Playlist</button>
+  </form>
+  <p id="result"></p>
+
+
+  <script>
+    function recommend() {
+      let mood = document.getElementById("moodSelect").value;
+      let song = "";
+
+
+      switch (mood) {
+        case "happy":
+          song = "Happy by Pharrell Williams 🎤 Click <a href='https://www.youtube.com/watch?v=ZbZSe6N_BXs'>here</a> to have a listen!";
+          break;
+        case "sad":
+          song = "Fix You by Coldplay 🎤 Click <a href='https://www.youtube.com/watch?v=k4V3Mo61fJM'>here</a> to have a listen!";
+          break;
+        case "hype":
+          song = "Level Up by Ciara 🎤 Click <a href='https://www.youtube.com/watch?v=Dh-ULbQmmF8'>here</a> to have a listen!";
+          break;
+        case "chill":
+          song = "Sunflower by Post Malone 🎤 Click <a href='https://www.youtube.com/watch?v=ApXoWvfEYVU'>here</a> to have a listen!";
+          break;
+        default:
+          song = "something good!";
+      }
+
+
+      document.getElementById("result").innerHTML =
+        "Mood: " + mood + " → Try listening to " + song;
+    }
+  </script>
+
+</body>
+</html>
